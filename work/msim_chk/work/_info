@@ -1,0 +1,338 @@
+m255
+K4
+z2
+!s11e vcom 2020.4 2020.10, Oct 13 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/work/msim_chk
+Ecordic_folded
+Z1 w1796397629
+Z2 DPx4 ieee 9 math_real 0 22 gNk<PdFJ<XNPcfef`f?Z81
+Z3 DPx4 work 10 cordic_pkg 0 22 nG>k8Y7Q_Q1Qb`VTC:O820
+Z4 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z5 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z6 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 2
+R0
+Z7 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_folded.vhd
+Z8 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_folded.vhd
+l0
+L22 1
+VJPUQ]mL`ToW?TlbVQ[W2z3
+!s100 n^VI1F;?5V:;1fL7]elRk3
+Z9 OL;C;2020.4;71
+33
+Z10 !s110 1796398239
+!i10b 1
+Z11 !s108 1796398239.000000
+Z12 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_folded.vhd|
+Z13 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_folded.vhd|
+!i113 0
+Z14 o-2008
+Z15 tExplicit 1 CvgOpt 0
+Artl
+Z16 DEx4 work 11 cordic_step 0 22 NO9HXE`naTJPaDIhWCbKN1
+R2
+R3
+R4
+R5
+R6
+Z17 DEx4 work 13 cordic_folded 0 22 JPUQ]mL`ToW?TlbVQ[W2z3
+!i122 2
+l92
+L43 144
+VTm;gCoeU^QN2DHaSGF[Oo0
+!s100 C1]YhaoJ_VbOnzTm@54@M3
+R9
+33
+R10
+!i10b 1
+R11
+R12
+R13
+!i113 0
+R14
+R15
+Ecordic_pipelined
+Z18 w1796396541
+R2
+R3
+R4
+R5
+R6
+!i122 3
+R0
+Z19 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pipelined.vhd
+Z20 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pipelined.vhd
+l0
+L18 1
+VMiXTl@`[:iLJU[b<PdoPJ2
+!s100 ><O]BH^_ec;1e[h<cX06b0
+R9
+33
+R10
+!i10b 1
+R11
+Z21 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pipelined.vhd|
+Z22 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pipelined.vhd|
+!i113 0
+R14
+R15
+Artl
+R2
+R3
+R4
+R5
+R6
+Z23 DEx4 work 16 cordic_pipelined 0 22 MiXTl@`[:iLJU[b<PdoPJ2
+!i122 3
+l72
+L35 88
+Vj0o3YBHOHCfoG8P[8nLZ]2
+!s100 X@0Ymi7U<GR?lL0:ZzZTC0
+R9
+33
+R10
+!i10b 1
+R11
+R21
+R22
+!i113 0
+R14
+R15
+Pcordic_pkg
+R2
+R4
+R5
+R6
+!i122 0
+Z24 w1796393560
+R0
+Z25 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pkg.vhd
+Z26 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pkg.vhd
+l0
+L17 1
+VnG>k8Y7Q_Q1Qb`VTC:O820
+!s100 >IUiOZ^5PjU0DaBEWoKEl0
+R9
+33
+b1
+Z27 !s110 1796398238
+!i10b 1
+Z28 !s108 1796398238.000000
+Z29 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pkg.vhd|
+Z30 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_pkg.vhd|
+!i113 0
+R14
+R15
+Bbody
+R3
+R2
+R4
+R5
+R6
+!i122 0
+l0
+L25 1
+VMk:aFJF^Fk7H4NdoU=^2_0
+!s100 2XEUoQ69]UVdO]]P2_P@G0
+R9
+33
+R27
+!i10b 1
+R28
+R29
+R30
+!i113 0
+R14
+R15
+Ecordic_step
+R18
+R4
+R5
+R6
+!i122 1
+R0
+Z31 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_step.vhd
+Z32 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_step.vhd
+l0
+Z33 L19 1
+VNO9HXE`naTJPaDIhWCbKN1
+!s100 b;9]MeE4f^lVE]K:OPn321
+R9
+33
+R10
+!i10b 1
+R11
+Z34 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_step.vhd|
+Z35 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/src/cordic_step.vhd|
+!i113 0
+R14
+R15
+Acomb
+R4
+R5
+R6
+R16
+!i122 1
+l36
+L33 20
+VJ1k59[8g1[TZWDXh6aY1W0
+!s100 RLO<VB`z=AbC@@o7nFfbA3
+R9
+33
+R10
+!i10b 1
+R11
+R34
+R35
+!i113 0
+R14
+R15
+Etb_edge
+Z36 w1796398193
+R4
+R5
+R6
+!i122 6
+R0
+Z37 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_edge.vhd
+Z38 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_edge.vhd
+l0
+L14 1
+VF`zlhH]KRKk=f;CB@Q6@L1
+!s100 gEi2m2gCER@Zc8hiBS^zM3
+R9
+33
+Z39 !s110 1796398240
+!i10b 1
+Z40 !s108 1796398240.000000
+Z41 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_edge.vhd|
+!s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_edge.vhd|
+!i113 0
+R14
+R15
+Asim
+Z42 DPx3 std 3 env 0 22 d?`1ck@NdeD@H3RZG7FgZ2
+R2
+R3
+R17
+R4
+R5
+R6
+DEx4 work 7 tb_edge 0 22 F`zlhH]KRKk=f;CB@Q6@L1
+!i122 6
+l38
+L23 77
+VT3XeV=TU:TWj1d>OS6SGA1
+!s100 <ET[IS:PIIm9J0Fb?GHE[2
+R9
+33
+R39
+!i10b 1
+R40
+R41
+Z43 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_edge.vhd|
+!i113 0
+R14
+R15
+Etb_folded
+R36
+R2
+R4
+R5
+R6
+!i122 4
+R0
+Z44 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_folded.vhd
+Z45 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_folded.vhd
+l0
+R33
+Vie?2_zzSU7US[i8IdL^983
+!s100 g<14XXg4cYmF4N?6Ph@dD2
+R9
+33
+R39
+!i10b 1
+R40
+Z46 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_folded.vhd|
+Z47 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_folded.vhd|
+!i113 0
+R14
+R15
+Asim
+R42
+R3
+R17
+R2
+R4
+R5
+R6
+DEx4 work 9 tb_folded 0 22 ie?2_zzSU7US[i8IdL^983
+!i122 4
+l55
+L28 120
+VENl:b7gCLJ6YcYK=]QP^P3
+!s100 nDOZ6OZ8T;=[oeQhjD;?k2
+R9
+33
+R39
+!i10b 1
+R40
+R46
+R47
+!i113 0
+R14
+R15
+Etb_pipelined
+R36
+R2
+R4
+R5
+R6
+!i122 5
+R0
+Z48 8C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_pipelined.vhd
+Z49 FC:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_pipelined.vhd
+l0
+L15 1
+V3<FCdRMMSHGX03[2o56Bh2
+!s100 4UY<1_32keA^m[i21TFQT0
+R9
+33
+R39
+!i10b 1
+R40
+Z50 !s90 -2008|C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_pipelined.vhd|
+Z51 !s107 C:/Users/Lenovo/University/Term5/Computer-Aided Digital Systems Design/Projects/MiniProject/tb/tb_pipelined.vhd|
+!i113 0
+R14
+R15
+Asim
+R42
+R3
+R23
+R2
+R4
+R5
+R6
+DEx4 work 12 tb_pipelined 0 22 3<FCdRMMSHGX03[2o56Bh2
+!i122 5
+l53
+L23 145
+VEXI=UGe2:>@1McI4joLcd1
+!s100 Tf>fE0l1BhR8f^VmgZ[6b3
+R9
+33
+R39
+!i10b 1
+R40
+R50
+R51
+!i113 0
+R14
+R15

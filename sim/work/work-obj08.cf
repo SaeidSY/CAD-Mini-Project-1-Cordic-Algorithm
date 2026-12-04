@@ -1,0 +1,22 @@
+v 4
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../tb/tb_edge.vhd" "3cc465e79bcbf21c1914ec89f6f4b0e49aa1e694" "20261204153747.438":
+  entity tb_edge at 9( 470) + 0 on 23;
+  architecture sim of tb_edge at 23( 755) + 0 on 24;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../tb/tb_pipelined.vhd" "4c1b9293f5a0246324b7dcc1ef53b3b22b49a2ed" "20261204153747.437":
+  entity tb_pipelined at 9( 451) + 0 on 21;
+  architecture sim of tb_pipelined at 23( 731) + 0 on 22;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../tb/tb_folded.vhd" "2ba3742d2f1bf6e50dbe499edd65ec8310869088" "20261204153747.436":
+  entity tb_folded at 13( 620) + 0 on 19;
+  architecture sim of tb_folded at 28( 933) + 0 on 20;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../src/cordic_pkg.vhd" "53501f1bdde1674aa4d01d9e765f15ac1f4f2140" "20261204153747.395":
+  package cordic_pkg at 12( 501) + 0 on 11 body;
+  package body cordic_pkg at 25( 793) + 0 on 12;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../src/cordic_step.vhd" "5714f3fd2f0606a98b5d2799638ad96be02ed398" "20261204153747.396":
+  entity cordic_step at 15( 799) + 0 on 13;
+  architecture comb of cordic_step at 33( 1370) + 0 on 14;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../src/cordic_folded.vhd" "a3b0465392765711a001bcc48c3bc6fb74e2387d" "20261204153747.397":
+  entity cordic_folded at 17( 815) + 0 on 15;
+  architecture rtl of cordic_folded at 43( 1638) + 0 on 16;
+file "C:\Users\Lenovo\University\Term5\Computer-Aided Digital Systems Design\Projects\MiniProject\sim\" "../src/cordic_pipelined.vhd" "d3eec59ccf479e013601642803e242cfba1ce23b" "20261204153747.398":
+  entity cordic_pipelined at 13( 695) + 0 on 17;
+  architecture rtl of cordic_pipelined at 35( 1302) + 0 on 18;

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>CORDIC step by step</title>
+<style>
+  .row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+  .left { flex: 0 0 300px; }
+  .right { flex: 1 1 340px; min-width: 300px; }
+  .ctrls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px 0; }
+  button {
+    font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer;
+    background: transparent; color: var(--foreground);
+    border: 1px solid var(--border); border-radius: 7px;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: .35; cursor: default; border-color: var(--border); color: var(--foreground); }
+  input[type=range] { width: 150px; accent-color: var(--accent); }
+  .readout { font-size: 12.5px; color: var(--muted-foreground); line-height: 1.9; }
+  .readout b { color: var(--foreground); font-weight: 600; }
+  .mono { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 8px; }
+  th { color: var(--muted-foreground); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+  td { padding: 3px 6px; text-align: center; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display:inline-block; padding:1px 7px; border:1px solid var(--border); border-radius:99px; font-size:11.5px; color:var(--muted-foreground); }
+  .done { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="row">
+
+  <div class="left">
+    <svg id="plot" viewBox="0 0 300 300" width="300" height="300" style="overflow:visible"></svg>
+    <div class="ctrls">
+      <button id="next">یک قدم بچرخ</button>
+      <button id="reset">شروع دوباره</button>
+    </div>
+    <div class="ctrls">
+      <span class="readout">زاویه‌ی هدف</span>
+      <input id="ang" type="range" min="0" max="360" step="5" value="30">
+      <b id="angv" class="mono">30°</b>
+    </div>
+    <div class="readout" id="readout"></div>
+  </div>
+
+  <div class="right">
+    <div class="readout" style="margin-bottom:4px">
+      هر سطر یک <b>ریزچرخش</b> است. <span class="badge">σ</span> جهت چرخش،
+      <span class="badge">θᵢ</span> اندازه‌ی آن، و <span class="badge">z</span> زاویه‌ی باقی‌مانده.
+    </div>
+    <table id="tbl">
+      <thead>
+        <tr><th>دور i</th><th>σ</th><th>θᵢ</th><th>x</th><th>y</th><th>z</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var K = 1, i;
+  for (i = 0; i < 20; i++) K *= Math.sqrt(1 + Math.pow(2, -2 * i));
+  var INV_K = 1 / K;
+  var N = 16;
+
+  var svg   = document.getElementById('plot');
+  var tbody = document.querySelector('#tbl tbody');
+  var next  = document.getElementById('next');
+  var reset = document.getElementById('reset');
+  var slider= document.getElementById('ang');
+  var angv  = document.getElementById('angv');
+  var out   = document.getElementById('readout');
+
+  var theta, x, y, z, step, rows;
+
+  var CX = 150, CY = 150, R = 110;
+
+  function px(v) { return CX + v * R; }
+  function py(v) { return CY - v * R; }
+
+  function el(tag, attrs) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // grid circle + axes
+    svg.appendChild(el('circle', {cx: CX, cy: CY, r: R, fill: 'none',
+      stroke: 'var(--border)', 'stroke-width': 1}));
+    svg.appendChild(el('line', {x1: CX - R - 12, y1: CY, x2: CX + R + 12, y2: CY,
+      stroke: 'var(--border)', 'stroke-width': 1}));
+    svg.appendChild(el('line', {x1: CX, y1: CY - R - 12, x2: CX, y2: CY + R + 12,
+      stroke: 'var(--border)', 'stroke-width': 1}));
+
+    // target vector
+    var tr = theta * Math.PI / 180;
+    svg.appendChild(el('line', {
+      x1: CX, y1: CY, x2: px(Math.cos(tr)), y2: py(Math.sin(tr)),
+      stroke: 'var(--muted-foreground)', 'stroke-width': 1.5,
+      'stroke-dasharray': '4 4'}));
+
+    // current vector
+    svg.appendChild(el('line', {
+      x1: CX, y1: CY, x2: px(x), y2: py(y),
+      stroke: 'var(--accent)', 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
+
+    // head dot
+    svg.appendChild(el('circle', {cx: px(x), cy: py(y), r: 3.5, fill: 'var(--accent)'}));
+
+    var lx = (CX + px(Math.cos(tr))) / 2, ly = (CY + py(Math.sin(tr))) / 2;
+    var t = el('text', {x: lx + 4, y: ly - 6, fill: 'var(--muted-foreground)',
+                        'font-size': 11});
+    t.textContent = 'هدف';
+    svg.appendChild(t);
+  }
+
+  function renderTable() {
+    tbody.innerHTML = '';
+    for (var r = 0; r < rows.length; r++) {
+      var w = rows[r];
+      var trr = document.createElement('tr');
+      trr.innerHTML = '<td>' + w[0] + '</td><td>' + w[1] + '</td><td>' + w[2].toFixed(3) +
+        '°</td><td>' + w[3].toFixed(5) + '</td><td>' + w[4].toFixed(5) +
+        '</td><td>' + w[5].toFixed(4) + '</td>';
+      tbody.appendChild(trr);
+    }
+    if (rows.length === 0) {
+      var trr2 = document.createElement('tr');
+      trr2.innerHTML = '<td colspan="6" style="color:var(--muted-foreground);padding:10px">' +
+        'هنوز نچرخیده‌ایم — بردار با (1/K, 0) شروع می‌شود</td>';
+      tbody.appendChild(trr2);
+    }
+  }
+
+  function render() {
+    draw();
+    renderTable();
+    var angNow = Math.atan2(y, x) * 180 / Math.PI;
+    var err = angNow - theta;
+    while (err > 180) err -= 360;
+    while (err < -180) err += 360;
+    var html = 'دور <b>' + step + '</b> از <b>' + N + '</b><br>' +
+      'x = <b class="mono">' + x.toFixed(5) + '</b> &nbsp; ' +
+      'y = <b class="mono">' + y.toFixed(5) + '</b><br>' +
+      'زاویه‌ی زدایش (z) = <b class="mono">' + z.toFixed(3) + '°</b><br>' +
+      'زاویه‌ی فعلی بردار = <b class="mono">' + angNow.toFixed(3) + '°</b><br>';
+    if (step === 0) {
+      html += '<span style="color:var(--muted-foreground)">خطا هنوز محاسبه نشده</span>';
+    } else if (step < N) {
+      html += 'خطای فعلی = <b class="mono">' + err.toFixed(3) + '°</b>';
+    } else {
+      html += '<span class="done">تمام شد — خطا = ' + err.toFixed(3) + '°</span>';
+    }
+    out.innerHTML = html;
+    next.disabled = (step >= N);
+  }
+
+  function resetAll() {
+    theta = +slider.value;
+    x = INV_K;
+    y = 0;
+    z = theta;
+    step = 0;
+    rows = [];
+    render();
+  }
+
+  next.addEventListener('click', function () {
+    if (step >= N) return;
+    var a = Math.atan(Math.pow(2, -step)) * 180 / Math.PI;
+    var s = (z >= 0) ? +1 : -1;
+    var sh = Math.pow(2, -step);
+    var xn = x - s * (y * sh);
+    var yn = y + s * (x * sh);
+    var zn = z - s * a;
+    x = xn; y = yn; z = zn;
+    rows.push([step, (s > 0 ? '+' : '−'), a, x, y, z]);
+    step++;
+    render();
+  });
+
+  reset.addEventListener('click', resetAll);
+  slider.addEventListener('input', function () {
+    angv.textContent = slider.value + '°';
+    resetAll();
+  });
+
+  angv.textContent = slider.value + '°';
+  resetAll();
+})();
+</script>
+
+</body>
+</html>

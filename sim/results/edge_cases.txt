@@ -1,0 +1,19 @@
+../tb/tb_edge.vhd:76:9:@130ns:(report note): --- axes and degenerate inputs ---
+AXIS +x  x=1000 y=0 -> mag=1649 ang_lsb=12 ang_deg=6.591796875e-2
+AXIS -x  x=-1000 y=0 -> mag=1649 ang_lsb=-32756 ang_deg=-1.7993408203125e2
+AXIS +y  x=0 y=1000 -> mag=1647 ang_lsb=16392 ang_deg=9.00439453125e1
+AXIS -y  x=0 y=-1000 -> mag=1649 ang_lsb=-16372 ang_deg=-8.993408203125e1
+ZERO      x=0 y=0 -> mag=0 ang_lsb=18182 ang_deg=9.9876708984375e1
+BIG  +x   x=16000 y=0 -> mag=26353 ang_lsb=0 ang_deg=0.0
+BIG  -x   x=-16000 y=0 -> mag=26353 ang_lsb=-32768 ang_deg=-1.8e2
+BIG  45d  x=11314 y=11314 -> mag=26352 ang_lsb=8192 ang_deg=4.5e1
+OVER +x   x=20000 y=0 -> mag=32940 ang_lsb=0 ang_deg=0.0
+TINY  +x  x=1 y=0 -> mag=16 ang_lsb=-1798 ang_deg=-9.876708984375
+../tb/tb_edge.vhd:88:9:@1930ns:(report note): --- resolution floor: radius sweep at 30 degrees ---
+R=10      x=10 y=6 -> mag=31 ang_lsb=5906 ang_deg=3.2442626953125e1
+R=25      x=25 y=14 -> mag=49 ang_lsb=5264 ang_deg=2.8916015625e1
+R=50      x=50 y=29 -> mag=104 ang_lsb=5592 ang_deg=3.07177734375e1
+R=100     x=100 y=58 -> mag=199 ang_lsb=5592 ang_deg=3.07177734375e1
+R=500     x=500 y=289 -> mag=952 ang_lsb=5468 ang_deg=3.003662109375e1
+../tb/tb_edge.vhd:95:9:@2830ns:(report note): --- edge cases finished ---
+simulation finished @2830ns
